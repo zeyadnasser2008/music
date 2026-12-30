@@ -250,7 +250,7 @@ function normStation(st) {
     tags: ((st.tags || '') + ' ' + name).toLowerCase()
   };
 }
-const RELIGIOUS = /quran|qur'?an|islam|islamic|ruqya|ruqyah|sunnah|hadith|tafsir|قرآن|قران|اسلام|إسلام|دين|ديني|شيخ|مشاري|الدوسري|الحصري|المنشاوي/i;
+const RELIGIOUS = /مصطفى إسماعيل|عبدالباسط|الطبلاوي|الشعراوي|quran|qur'?an|islam|islamic|ruqya|ruqyah|sunnah|hadith|tafsir|قرآن|قران|اسلام|إسلام|دين|ديني|شيخ|مشاري|الدوسري|الحصري|المنشاوي/i;
 function popOnly(s) { return !RELIGIOUS.test(s.tags); }
 
 const SHAABI_PICKS = [
@@ -329,10 +329,10 @@ async function loadGenre(key) {
     let list = (Array.isArray(data) ? data : []).map(normStation).filter(Boolean);
     if (g.filter) list = list.filter(g.filter);
     if (g.key === 'shaabi') {
-      const seenUrls = {};
       const picks = pickStations();
-      list.forEach((st) => { seenUrls[st.url] = true; });
-      list = picks.filter((st) => !seenUrls[st.url]).concat(list);
+      const pickUrls = {};
+      picks.forEach((st) => { pickUrls[st.url] = true; });
+      list = picks.concat(list.filter((st) => !pickUrls[st.url]));
     }
     radioGenreList = dedupe(list);
     radioList = radioGenreList.slice();
