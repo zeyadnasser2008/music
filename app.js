@@ -253,6 +253,25 @@ function normStation(st) {
 const RELIGIOUS = /quran|qur'?an|islam|islamic|ruqya|ruqyah|sunnah|hadith|tafsir|قرآن|قران|اسلام|إسلام|دين|ديني|شيخ|مشاري|الدوسري|الحصري|المنشاوي/i;
 function popOnly(s) { return !RELIGIOUS.test(s.tags); }
 
+const SHAABI_PICKS = [
+  { name: 'نجوم إف إم', url: 'https://stream-159.zeno.fm/qb1zvsykm98uv', sub: 'مصر · بوب عربي' },
+  { name: 'نجوم كايرو', url: 'https://stream.zeno.fm/z803g250uchvv', sub: 'مصر · بوب عربي' },
+  { name: 'راديو 9090', url: 'https://9090streaming.mobtada.com/9090FMEGYPT', sub: 'مصر · شعبي وبوب' },
+  { name: 'راديو هيتس 88.2', url: 'https://radiohits882.radioca.st/;', sub: 'مصر · شعبي وبوب' },
+  { name: 'ميكس إف إم 87.8', url: 'https://stream-29.zeno.fm/na3vpvn10qruv', sub: 'مصر · بوب عربي' },
+  { name: 'عرب ميكس دراما', url: 'https://stream.zeno.fm/egynebf171zuv.acc', sub: 'مصر · مهرجانات وبوب' },
+  { name: 'عرب ميكس 256', url: 'https://stream.zeno.fm/wvqgc9kb1d0uv', sub: 'مصر · مهرجانات وبوب' },
+  { name: 'راديو عمرو دياب', url: 'https://stream-40.zeno.fm/xa4yhh4k838uv', sub: 'مصر · عمرو دياب' },
+  { name: 'دياب إف إم', url: 'https://stream-34.zeno.fm/rf64mx02qa0uv', sub: 'مصر · عمرو دياب' },
+  { name: 'إليسا إف إم', url: 'https://stream.zeno.fm/v7n499m8ckhvv', sub: 'مصر · بوب عربي' },
+  { name: 'جوّايا راديو', url: 'https://radio.gowayaband.com/live.mp3', sub: 'مصر · موسيقى عربية' }
+];
+function pickStations() {
+  return SHAABI_PICKS.map((p, i) => ({
+    id: 'pick-' + i, name: p.name, url: p.url, favicon: '', sub: p.sub, tags: p.name.toLowerCase()
+  }));
+}
+
 const GENRES = [
   { key: 'all', label: 'الكل', path: '/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=200&countrycode=EG' },
   { key: 'quran', label: 'قرآن', path: '/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=200&tagList=quran', alt: '/json/stations/search?hidebroken=true&order=clickcount&reverse=true&limit=200&tagList=islamic' },
@@ -309,6 +328,12 @@ async function loadGenre(key) {
     }
     let list = (Array.isArray(data) ? data : []).map(normStation).filter(Boolean);
     if (g.filter) list = list.filter(g.filter);
+    if (g.key === 'shaabi') {
+      const seenUrls = {};
+      const picks = pickStations();
+      list.forEach((st) => { seenUrls[st.url] = true; });
+      list = picks.filter((st) => !seenUrls[st.url]).concat(list);
+    }
     radioGenreList = dedupe(list);
     radioList = radioGenreList.slice();
     renderRadio();
