@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>تصميم Zeyadnasser</title>
+<meta name="description" content="راديو ومزيكا" />
+<meta name="theme-color" content="#0a0714" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Zeyadnasser" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i class="orb a"></i><i class="orb b"></i><i class="orb c"></i></div>
+
+<header class="top">
+  <h1 class="brand">تصميم Zeyadnasser</h1>
+  <p class="sub">راديو ومزيكا</p>
+</header>
+
+<main>
+  <section class="view is-active" id="view-radio">
+    <div class="search">
+      <input id="radio-search" type="search" placeholder="دوّر على إذاعة…" autocomplete="off" enterkeyhint="search" />
+    </div>
+    <div class="chips" id="radio-chips"></div>
+    <div class="list" id="radio-list"></div>
+    <p class="msg" id="radio-msg" hidden></p>
+  </section>
+
+  <section class="view" id="view-music">
+    <div class="search">
+      <input id="music-search" type="search" placeholder="دوّر على تراك أو مطرب…" autocomplete="off" enterkeyhint="search" />
+    </div>
+    <div class="chips" id="music-chips"></div>
+    <div class="list" id="music-list"></div>
+    <p class="msg" id="music-msg" hidden></p>
+  </section>
+
+  <section class="view" id="view-fav">
+    <div id="fav-body"></div>
+    <p class="msg" id="fav-msg" hidden>لسه مفيش حاجة في المفضلة. دوس على القلب اللي جنب أي إذاعة أو تراك وهتلاقيه هنا.</p>
+  </section>
+</main>
+
+<div class="player" id="player" hidden>
+  <img class="p-art" id="p-art" alt="" hidden />
+  <div class="p-info">
+    <div class="p-title" id="p-title"></div>
+    <div class="p-sub" id="p-sub"></div>
+  </div>
+  <button class="p-btn" id="p-fav" aria-label="المفضلة">♡</button>
+  <button class="p-btn p-play" id="p-toggle" aria-label="تشغيل">▶</button>
+  <button class="p-btn" id="p-next" aria-label="اللي بعده">⏭</button>
+  <div class="p-progress" id="p-progress" hidden><i id="p-bar"></i></div>
+</div>
+
+<nav class="tabs">
+  <button class="tab is-active" data-view="radio"><span>📻</span>راديو</button>
+  <button class="tab" data-view="music"><span>🎵</span>مزيكا</button>
+  <button class="tab" data-view="fav"><span>❤️</span>المفضلة</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<audio id="audio" preload="none" playsinline></audio>
+<script src="app.js?v=2"></script>
+</body>
+</html>
